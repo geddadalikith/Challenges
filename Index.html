@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education Dashboard</title>
+    <style>
+        /* Reset some default styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background-color: #4CAF50;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding-top: 20px;
+            padding-left: 10px;
+            color: white;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 12px;
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+        }
+
+        .sidebar a:hover {
+            background-color: #45a049;
+        }
+
+        /* Main content */
+        .main-content {
+            margin-left: 270px;
+            padding: 20px;
+        }
+
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            flex: 1;
+            margin-right: 20px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .card p {
+            font-size: 18px;
+            color: #555;
+        }
+
+        .card.green {
+            background-color: #e1f7e1;
+        }
+
+        .card.red {
+            background-color: #f7e1e1;
+        }
+
+        /* Chart (Simple Bar Chart with JS) */
+        #chart {
+            width: 100%;
+            height: 300px;
+            margin-top: 30px;
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 200px;
+            }
+            .main-content {
+                margin-left: 220px;
+            }
+            .main-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Edu Dashboard</h2>
+        <a href="#">Dashboard</a>
+        <a href="#">Courses</a>
+        <a href="#">Students</a>
+        <a href="#">Reports</a>
+        <a href="#">Settings</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="main-header">
+            <h1>Welcome to the Education Dashboard</h1>
+            <button onclick="toggleSidebar()">Toggle Sidebar</button>
+        </div>
+        
+        <!-- Stats Cards -->
+        <div class="cards-container" style="display: flex; gap: 20px; flex-wrap: wrap;">
+            <div class="card green">
+                <h3>Total Students</h3>
+                <p id="students-count">1,250</p>
+            </div>
+            <div class="card red">
+                <h3>Pending Assignments</h3>
+                <p id="assignments-count">30</p>
+            </div>
+            <div class="card green">
+                <h3>Completed Courses</h3>
+                <p id="completed-courses">215</p>
+            </div>
+        </div>
+
+        <!-- Chart -->
+        <div id="chart"></div>
+    </div>
+
+    <script>
+        // Toggle Sidebar visibility
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            if (sidebar.style.display === 'none') {
+                sidebar.style.display = 'block';
+            } else {
+                sidebar.style.display = 'none';
+            }
+        }
+
+        // Basic JS function to simulate a simple bar chart
+        function createChart() {
+            const chart = document.getElementById('chart');
+            const data = [30, 50, 80, 40, 60];
+            const maxHeight = 300;
+
+            data.forEach((item, index) => {
+                const bar = document.createElement('div');
+                bar.style.width = '50px';
+                bar.style.height = item * (maxHeight / 100) + 'px';
+                bar.style.backgroundColor = '#4CAF50';
+                bar.style.marginRight = '10px';
+                bar.style.borderRadius = '4px';
+                bar.style.display = 'inline-block';
+                bar.style.verticalAlign = 'bottom';
+                bar.title = 'Value: ' + item + '%';
+                chart.appendChild(bar);
+            });
+        }
+
+        // Initialize the chart
+        window.onload = createChart;
+    </script>
+
+</body>
+</html>
